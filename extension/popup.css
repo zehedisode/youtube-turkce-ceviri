@@ -232,6 +232,18 @@ body {
     font-weight: 500;
 }
 
+.insta-link {
+    font-size: 11px;
+    color: rgba(225, 48, 108, 0.8);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.insta-link:hover {
+    color: #e1306c;
+}
+
 .api-link {
     font-size: 11px;
     color: rgba(255, 107, 107, 0.7);
