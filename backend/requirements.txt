@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+openai-whisper
+edge-tts
+requests
+python-multipart
+aiofiles
+deep-translator
+numpy

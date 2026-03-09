@@ -1,0 +1,294 @@
+/* =============================================
+   YouTube TR Çeviri — Popup Stilleri
+   Modern, karanlık tema, glassmorphism
+   ============================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 320px;
+    min-height: 380px;
+    font-family: 'Segoe UI', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(145deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
+    color: #e0e0e0;
+    overflow: hidden;
+}
+
+/* ============= CONTAINER ============= */
+.popup-container {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ============= HEADER ============= */
+.popup-header {
+    text-align: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    font-size: 32px;
+    filter: drop-shadow(0 0 8px rgba(255, 107, 107, 0.3));
+}
+
+.logo-text h1 {
+    font-size: 20px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ff6b6b, #ee5a24, #f0932b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+}
+
+.logo-subtitle {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 500;
+}
+
+/* ============= STATUS CARD ============= */
+.status-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    backdrop-filter: blur(10px);
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.status-label {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 500;
+}
+
+.status-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #666;
+    transition: all 0.3s ease;
+}
+
+.status-dot.active {
+    background: #4ade80;
+    box-shadow: 0 0 10px rgba(74, 222, 128, 0.5);
+    animation: pulse 2s infinite;
+}
+
+.status-dot.inactive {
+    background: #ef4444;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+}
+
+.status-dot.checking {
+    background: #facc15;
+    box-shadow: 0 0 10px rgba(250, 204, 21, 0.3);
+    animation: pulse 1s infinite;
+}
+
+/* ============= TOGGLE BUTTON ============= */
+.toggle-btn {
+    width: 100%;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.toggle-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.toggle-btn:hover::before {
+    opacity: 1;
+}
+
+.toggle-btn:active {
+    transform: scale(0.97);
+}
+
+.toggle-btn.start {
+    background: linear-gradient(135deg, #4ade80, #22c55e);
+    color: #0a3d21;
+    box-shadow: 0 4px 20px rgba(74, 222, 128, 0.3);
+}
+
+.toggle-btn.start:hover {
+    box-shadow: 0 6px 28px rgba(74, 222, 128, 0.45);
+    transform: translateY(-1px);
+}
+
+.toggle-btn.stop {
+    background: linear-gradient(135deg, #f87171, #ef4444);
+    color: #ffffff;
+    box-shadow: 0 4px 20px rgba(239, 68, 68, 0.3);
+}
+
+.toggle-btn.stop:hover {
+    box-shadow: 0 6px 28px rgba(239, 68, 68, 0.45);
+    transform: translateY(-1px);
+}
+
+.toggle-btn:disabled {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.3);
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.toggle-btn:disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-icon {
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+.toggle-btn:hover .btn-icon {
+    transform: scale(1.2);
+}
+
+/* ============= INFO SECTION ============= */
+.info-section {
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.info-text {
+    font-size: 12px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.35);
+}
+
+/* ============= FOOTER ============= */
+.popup-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.version {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.2);
+    font-weight: 500;
+}
+
+.api-link {
+    font-size: 11px;
+    color: rgba(255, 107, 107, 0.7);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.api-link:hover {
+    color: #ff6b6b;
+}
+
+/* ============= ANİMASYONLAR ============= */
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.popup-container>* {
+    animation: fadeIn 0.4s ease-out backwards;
+}
+
+.popup-container>*:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.popup-container>*:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.popup-container>*:nth-child(3) {
+    animation-delay: 0.15s;
+}
+
+.popup-container>*:nth-child(4) {
+    animation-delay: 0.2s;
+}
+
+.popup-container>*:nth-child(5) {
+    animation-delay: 0.25s;
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="popup.css">
+  <title>YouTube TR Çeviri</title>
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <div class="popup-header">
+      <div class="logo">
+        <span class="logo-icon">🎬</span>
+        <div class="logo-text">
+          <h1>YouTube TR</h1>
+          <span class="logo-subtitle">Anlık Türkçe Çeviri</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status Card -->
+    <div class="status-card" id="statusCard">
+      <div class="status-row">
+        <span class="status-label">Durum</span>
+        <div class="status-badge" id="statusBadge">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Kapalı</span>
+        </div>
+      </div>
+      <div class="status-row">
+        <span class="status-label">Sunucu</span>
+        <div class="status-badge" id="serverBadge">
+          <span class="status-dot" id="serverDot"></span>
+          <span id="serverText">Kontrol ediliyor...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toggle Button -->
+    <button id="toggleBtn" class="toggle-btn" disabled>
+      <span class="btn-icon" id="btnIcon">▶</span>
+      <span class="btn-text" id="btnText">Çeviriyi Başlat</span>
+    </button>
+
+    <!-- Info -->
+    <div class="info-section">
+      <p class="info-text">
+        YouTube videolarını anlık olarak Türkçeye çevirir. 
+        Video sesini yakalar, metne çevirir, Türkçeye çevirir ve seslendirir.
+      </p>
+    </div>
+
+    <!-- Footer -->
+    <div class="popup-footer">
+      <span class="version">v1.0.0</span>
+      <a href="http://localhost:8000/" target="_blank" class="api-link">API Paneli →</a>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
