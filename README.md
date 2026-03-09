@@ -43,7 +43,7 @@ YouTube Sesi → [Whisper] → İngilizce Metin → [Çeviri] → Türkçe Metin
 
 ### 1. Repoyu klonlayın
 ```bash
-git clone https://github.com/KULLANICI_ADINIZ/youtube-turkce-ceviri.git
+git clone https://github.com/zehedisode/youtube-turkce-ceviri.git
 cd youtube-turkce-ceviri
 ```
 

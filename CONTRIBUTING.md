@@ -9,7 +9,7 @@ GitHub'da sağ üstteki **Fork** butonuna tıklayarak projeyi kendi hesabınıza
 
 ### 2. Klonlayın
 ```bash
-git clone https://github.com/KULLANICI_ADINIZ/youtube-turkce-ceviri.git
+git clone https://github.com/zehedisode/youtube-turkce-ceviri.git
 cd youtube-turkce-ceviri
 ```
 
