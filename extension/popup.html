@@ -10,18 +10,16 @@
 
 <body>
   <div class="popup-container">
-    <!-- Header -->
     <div class="popup-header">
       <div class="logo">
         <span class="logo-icon">🎬</span>
         <div class="logo-text">
           <h1>YouTube TR</h1>
-          <span class="logo-subtitle">Anlık Türkçe Çeviri</span>
+          <span class="logo-subtitle">Sunucusuz Altyazı Çeviri</span>
         </div>
       </div>
     </div>
 
-    <!-- Status Card -->
     <div class="status-card" id="statusCard">
       <div class="status-row">
         <span class="status-label">Durum</span>
@@ -31,33 +29,49 @@
         </div>
       </div>
       <div class="status-row">
-        <span class="status-label">Sunucu</span>
-        <div class="status-badge" id="serverBadge">
-          <span class="status-dot" id="serverDot"></span>
-          <span id="serverText">Kontrol ediliyor...</span>
+        <span class="status-label">Mod</span>
+        <div class="status-badge info">
+          <span>YT Altyazı → TR</span>
         </div>
       </div>
     </div>
 
-    <!-- Toggle Button -->
-    <button id="toggleBtn" class="toggle-btn" disabled>
+    <button id="toggleBtn" class="toggle-btn">
       <span class="btn-icon" id="btnIcon">▶</span>
       <span class="btn-text" id="btnText">Çeviriyi Başlat</span>
     </button>
 
-    <!-- Info -->
+    <div class="settings-card">
+      <label class="setting-item" for="smartPunctuationToggle">
+        <div>
+          <div class="setting-title">Akıllı Noktalama</div>
+          <div class="setting-subtitle">Çeviri metninde büyük harf ve nokta iyileştirmesi yapar</div>
+        </div>
+        <input type="checkbox" id="smartPunctuationToggle" checked>
+      </label>
+
+      <label class="setting-item" for="showOriginalToggle">
+        <div>
+          <div class="setting-title">Orijinal Altyazıyı Göster</div>
+          <div class="setting-subtitle">İngilizce metni altta soluk biçimde gösterir</div>
+        </div>
+        <input type="checkbox" id="showOriginalToggle" checked>
+      </label>
+
+      <button id="saveSettingsBtn" class="save-btn">Ayarları Kaydet</button>
+      <div id="settingsStatus" class="settings-status"></div>
+    </div>
+
     <div class="info-section">
       <p class="info-text">
-        YouTube videolarını anlık olarak Türkçeye çevirir.
-        Video sesini yakalar, metne çevirir, Türkçeye çevirir ve seslendirir.
+        YouTube videosunda altyazıyı açın. Eklenti yalnızca mevcut altyazı metnini Türkçeye çevirir;
+        ses dublajı yapmaz.
       </p>
     </div>
 
-    <!-- Footer -->
     <div class="popup-footer">
-      <span class="version">v1.0.0</span>
+      <span class="version">v2.0.0</span>
       <a href="https://instagram.com/zehedisode" target="_blank" class="insta-link">📸 @zehedisode</a>
-      <a href="http://localhost:8000/" target="_blank" class="api-link">API Paneli →</a>
     </div>
   </div>
 

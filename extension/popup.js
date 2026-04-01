@@ -1,6 +1,5 @@
 /**
- * YouTube TR Çeviri — Popup Logic
- * Toggle mantığı, durum kontrolü, backend bağlantı testi
+ * YouTube TR Çeviri — Popup Logic (Sunucusuz Altyazı Modu)
  */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -9,50 +8,54 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnText = document.getElementById("btnText");
     const statusDot = document.getElementById("statusDot");
     const statusText = document.getElementById("statusText");
-    const serverDot = document.getElementById("serverDot");
-    const serverText = document.getElementById("serverText");
+
+    const smartPunctuationToggle = document.getElementById("smartPunctuationToggle");
+    const showOriginalToggle = document.getElementById("showOriginalToggle");
+    const saveSettingsBtn = document.getElementById("saveSettingsBtn");
+    const settingsStatus = document.getElementById("settingsStatus");
 
     let isActive = false;
 
-    // ================== BACKEND KONTROLÜ ==================
-    function checkBackend() {
-        serverDot.className = "status-dot checking";
-        serverText.textContent = "Kontrol ediliyor...";
-
-        chrome.runtime.sendMessage(
-            { action: "checkBackend" },
-            (response) => {
-                if (response && response.online) {
-                    serverDot.className = "status-dot active";
-                    serverText.textContent = "Çevrimiçi";
-                    toggleBtn.disabled = false;
-                    updateButtonState();
-                } else {
-                    serverDot.className = "status-dot inactive";
-                    serverText.textContent = "Çevrimdışı";
-                    toggleBtn.disabled = true;
-                    toggleBtn.className = "toggle-btn";
-                    btnText.textContent = "Sunucu Bağlantısı Yok";
-                    btnIcon.textContent = "⚠";
-                }
-            }
-        );
+    function setSettingsStatus(message, type = "ok") {
+        settingsStatus.textContent = message;
+        settingsStatus.className = `settings-status ${type}`;
     }
 
-    // ================== DURUM KONTROLÜ ==================
-    function checkStatus() {
-        chrome.runtime.sendMessage(
-            { action: "getStatusFromPopup" },
-            (response) => {
-                if (response) {
-                    isActive = response.active || false;
-                    updateUI();
-                }
-            }
-        );
+    function loadSettings() {
+        chrome.storage.local.get(["smartPunctuation", "showOriginalSubtitle"], (cfg) => {
+            smartPunctuationToggle.checked = cfg.smartPunctuation !== false;
+            showOriginalToggle.checked = cfg.showOriginalSubtitle !== false;
+        });
     }
 
-    // ================== UI GÜNCELLEME ==================
+    function saveSettings() {
+        const payload = {
+            smartPunctuation: smartPunctuationToggle.checked,
+            showOriginalSubtitle: showOriginalToggle.checked,
+        };
+
+        chrome.storage.local.set(payload, () => {
+            setSettingsStatus("Ayarlar kaydedildi", "ok");
+
+            chrome.runtime.sendMessage({ action: "settingsUpdated" }, () => {
+                // no-op
+            });
+
+            setTimeout(() => {
+                settingsStatus.textContent = "";
+                settingsStatus.className = "settings-status";
+            }, 1600);
+        });
+    }
+
+    function updateButtonState() {
+        if (!isActive) {
+            toggleBtn.className = "toggle-btn start";
+            btnIcon.textContent = "▶";
+            btnText.textContent = "Çeviriyi Başlat";
+        }
+    }
+
     function updateUI() {
         if (isActive) {
             statusDot.className = "status-dot active";
@@ -67,44 +70,39 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    function updateButtonState() {
-        if (!isActive && !toggleBtn.disabled) {
-            toggleBtn.className = "toggle-btn start";
-            btnIcon.textContent = "▶";
-            btnText.textContent = "Çeviriyi Başlat";
-        }
+    function checkStatus() {
+        chrome.runtime.sendMessage({ action: "getStatusFromPopup" }, (response) => {
+            isActive = !!response?.active;
+            updateUI();
+        });
     }
 
-    // ================== TOGGLE ==================
     toggleBtn.addEventListener("click", () => {
         toggleBtn.disabled = true;
         btnText.textContent = "İşleniyor...";
 
-        chrome.runtime.sendMessage(
-            { action: "toggleFromPopup" },
-            (response) => {
-                toggleBtn.disabled = false;
+        chrome.runtime.sendMessage({ action: "toggleFromPopup" }, (response) => {
+            toggleBtn.disabled = false;
 
-                if (response && response.success) {
-                    isActive = response.active;
-                    updateUI();
-                } else {
-                    // Hata durumunda
-                    statusText.textContent = response?.error || "Bir hata oluştu";
-                    statusDot.className = "status-dot inactive";
-                    updateButtonState();
-
-                    // 3 saniye sonra tekrar kontrol et
-                    setTimeout(() => {
-                        checkStatus();
-                        checkBackend();
-                    }, 3000);
-                }
+            if (response?.success) {
+                isActive = !!response.active;
+                updateUI();
+                return;
             }
-        );
+
+            statusDot.className = "status-dot inactive";
+            statusText.textContent = response?.error || "Bir hata oluştu";
+            updateButtonState();
+
+            setTimeout(() => {
+                checkStatus();
+            }, 1800);
+        });
     });
 
-    // ================== BAŞLANGIÇ ==================
-    checkBackend();
+    saveSettingsBtn.addEventListener("click", saveSettings);
+
+    loadSettings();
     checkStatus();
+    toggleBtn.disabled = false;
 });

@@ -1,178 +1,88 @@
-# 🎬 YouTube Anlık Türkçe Çeviri Eklentisi
+# 🎬 YouTube TR Çeviri (Sunucusuz Sürüm)
 
-> YouTube'da İngilizce videoları izlerken anlık Türkçe dublaj ile dinleyin!
+YouTube’daki mevcut altyazıları anlık olarak Türkçeye çeviren Chrome eklentisi.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/)
-[![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-green.svg)](https://developer.chrome.com/docs/extensions/)
-
-## 🧠 Nasıl Çalışır?
-
-```
-YouTube Sesi → [Whisper] → İngilizce Metin → [Çeviri] → Türkçe Metin → [Edge TTS] → 🔊 Türkçe Ses
-```
-
-1. Chrome eklentisi YouTube video sesini yakalar (4 saniyelik bloklar)
-2. **faster-whisper** ile İngilizce metin tanıma (~1.5s)
-3. **Google Translate** ile Türkçeye çeviri (~0.3s)
-4. **Edge TTS** ile Türkçe seslendirme (~1s)
-5. Orijinal ses kısılır, Türkçe ses üzerine çalınır (Netflix dublaj gibi)
+Bu sürümde **backend yok**, **native host yok**, **Python yok**. Sadece eklentiyi yükleyip kullanabilirsiniz.
 
 ---
 
 ## ✨ Özellikler
 
-- 🎬 **Akıcı Dublaj** — Video hiç durmaz, Türkçe ses üzerine biner
-- ⚡ **Hızlı İşleme** — faster-whisper + hızlı çeviri API (~3sn/segment)
-- 📝 **Altyazı** — Çevrilen metin video üzerinde gösterilir
-- 🔊 **Hız Ayarlı TTS** — %40 hızlı konuşma + 1.25x tarayıcı hızlandırma
-- 🌐 **Çevrimdışı Destek** — LibreTranslate ile internet gerektirmeden çalışabilir
-- 🎨 **Modern UI** — Karanlık tema, glassmorphism popup tasarımı
-
----
-
-## 📋 Gereksinimler
-
-- **Python 3.10+**
-- **ffmpeg** (Whisper için)
-- **Google Chrome**
+- ⚡ **Sunucusuz çalışma** — Kurulum için ekstra servis gerekmez
+- 📝 **Anlık altyazı çevirisi** — YouTube altyazı metni Türkçeye çevrilir
+- 👀 **Orijinal metni gösterme** — İngilizce satırı altta soluk biçimde gösterme seçeneği
+- ✍️ **Akıllı noktalama** — Çeviri metnini daha okunaklı hale getirme
+- 🎨 **Modern popup arayüzü**
 
 ---
 
 ## 🚀 Kurulum
 
-### 1. Repoyu klonlayın
-```bash
-git clone https://github.com/zehedisode/youtube-turkce-ceviri.git
-cd youtube-turkce-ceviri
-```
+1. Chrome’da `chrome://extensions/` açın
+2. Sağ üstten **Geliştirici modu**nu açın
+3. **Paketlenmemiş öğe yükle** butonuna tıklayın
+4. Repodaki `extension/` klasörünü seçin
 
-### 2. Backend kurulumu
-```bash
-cd backend/
-pip install -r requirements.txt
-```
-
-### 3. ffmpeg kurulumu
-```bash
-# Windows (Chocolatey)
-choco install ffmpeg
-
-# Windows (winget)
-winget install FFmpeg
-
-# macOS
-brew install ffmpeg
-
-# Linux
-sudo apt install ffmpeg
-```
-
-> 💡 ffmpeg yoksa `imageio-ffmpeg` paketi otomatik olarak kendi ffmpeg'ini kullanır.
-
-### 4. Sunucuyu başlatın
-```bash
-cd backend/
-python main.py
-```
-
-Sunucu `http://localhost:8000` adresinde başlayacaktır.
-
-### 5. Chrome eklentisini yükleyin
-1. Chrome'da `chrome://extensions/` adresine gidin
-2. **Geliştirici modu**'nu açın (sağ üst)
-3. **Paketlenmemiş öğe yükle** → `extension/` klasörünü seçin
+Kurulum tamamlandıktan sonra eklentiyi sabitleyip YouTube sayfasında kullanabilirsiniz.
 
 ---
 
 ## 🎮 Kullanım
 
-1. ✅ Backend sunucusunun çalıştığından emin olun
-2. 🎬 YouTube'da bir İngilizce video açın
-3. 🔌 Eklenti ikonuna tıklayın → **"Çeviriyi Başlat"**
-4. 🔊 Türkçe dublajı dinleyin!
+1. YouTube’da altyazı destekli bir video açın
+2. Video player’dan **CC (altyazı)** seçeneğini aktif edin
+3. Eklenti popup’ını açıp **Çeviriyi Başlat** butonuna basın
+4. Türkçe çeviri overlay üzerinde görünür
+5. Durdurmak için popup’tan **Çeviriyi Durdur** butonuna basın
+
+> Not: Bu sürüm **ses dublajı yapmaz**. Sadece mevcut altyazı metnini çevirir.
+
+---
+
+## ⚙️ Ayarlar
+
+Popup içinden:
+
+- **Akıllı Noktalama**: Metin çıktısını daha doğal hale getirir
+- **Orijinal Altyazıyı Göster**: İngilizce satırı altta gösterir
+
+Ayarlar `chrome.storage.local` içinde saklanır.
 
 ---
 
 ## 📁 Proje Yapısı
 
-```
-├── backend/
-│   ├── main.py              ← FastAPI sunucu
-│   ├── transcribe.py        ← faster-whisper (ses→metin)
-│   ├── translate.py         ← Google Translate (EN→TR)
-│   ├── speak.py             ← Edge TTS (metin→ses)
-│   └── requirements.txt
+```text
 ├── extension/
-│   ├── manifest.json        ← Chrome Manifest V3
-│   ├── content.js           ← YouTube ses yakalama + dublaj
-│   ├── content.css          ← Altyazı overlay stilleri
-│   ├── background.js        ← Service Worker
-│   ├── popup.html/css/js    ← Eklenti arayüzü
+│   ├── manifest.json
+│   ├── background.js      # Popup/content mesajlaşması + çeviri isteği
+│   ├── content.js         # YouTube altyazısını okur, TR overlay gösterir
+│   ├── content.css        # Sayfa üstü overlay stilleri
+│   ├── popup.html
+│   ├── popup.css
+│   ├── popup.js
 │   └── icons/
-├── CONTRIBUTING.md          ← Katkı rehberi
-├── LICENSE                  ← MIT lisansı
+├── backend/               # Eski sürümden kalabilir, bu modda zorunlu değil
+├── native_host/           # Eski sürümden kalabilir, bu modda zorunlu değil
 └── README.md
 ```
 
 ---
 
-## ⚡ Performans
-
-| Adım | Süre | Araç |
-|---|---|---|
-| Ses tanıma | ~1.5s | faster-whisper (int8, CPU) |
-| Çeviri | ~0.3s | Google Translate API |
-| Seslendirme | ~1.0s | Edge TTS (+40% hız) |
-| **Toplam** | **~3s** | |
-
----
-
 ## 🔧 Sorun Giderme
 
-| Sorun | Çözüm |
-|---|---|
-| Sunucu çevrimdışı | `python main.py` ile başlatın |
-| Whisper yavaş | `tiny` model deneyin (`transcribe.py` dosyasında) |
-| ffmpeg bulunamadı | `pip install imageio-ffmpeg` |
-| Ses yakalanmıyor | YouTube sayfasını F5 ile yenileyin |
+- **Çeviri görünmüyor**
+  - YouTube altyazısının açık olduğundan emin olun (CC)
+  - Sayfayı yenileyip tekrar deneyin
 
----
+- **Bazı videolarda çalışmıyor**
+  - O videoda altyazı yoksa çevrilecek metin de olmaz
 
-## 🤝 Katkıda Bulunun!
-
-Bu proje açık kaynaklıdır ve her türlü katkıya açıktır!
-
-1. 🍴 **Fork**'layın
-2. 🌿 Branch oluşturun (`git checkout -b ozellik/yeni-ozellik`)
-3. 💻 Değişikliklerinizi yapın
-4. 📤 Push'layın (`git push origin ozellik/yeni-ozellik`)
-5. 🔀 **Pull Request** açın
-
-Detaylı rehber için [CONTRIBUTING.md](CONTRIBUTING.md) dosyasına bakın.
-
-### Geliştirme Fikirleri
-- 🌍 Çoklu dil desteği (Almanca, Fransızca, İspanyolca...)
-- 🔌 WebSocket ile real-time streaming
-- 🎛️ Kullanıcı ayarları (hız, dil, model seçimi)
-- 🦊 Firefox eklentisi desteği
-- ☁️ Cloud Whisper API desteği
+- **Çeviri gecikmeli geliyor**
+  - YouTube altyazı güncelleme hızına bağlı olarak kısa gecikme normaldir
 
 ---
 
 ## 📄 Lisans
 
-MIT License — Detaylar için [LICENSE](LICENSE) dosyasına bakın.
-
----
-
-## 🔗 Kullanılan Açık Kaynak Araçlar
-
-- [faster-whisper](https://github.com/SYSTRAN/faster-whisper) — Hızlı konuşma tanıma
-- [Edge TTS](https://github.com/rany2/edge-tts) — Microsoft TTS motoru
-- [FastAPI](https://fastapi.tiangolo.com) — Python API framework
-- [LibreTranslate](https://github.com/LibreTranslate/LibreTranslate) — Açık kaynak çeviri
-
----
-
-> ⭐ Beğendiyseniz bir **star** bırakmayı unutmayın!
+MIT License

@@ -10,12 +10,12 @@
 }
 
 body {
-    width: 320px;
-    min-height: 380px;
+    width: 340px;
+    min-height: 520px;
     font-family: 'Segoe UI', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
     background: linear-gradient(145deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
     color: #e0e0e0;
-    overflow: hidden;
+    overflow-y: auto;
 }
 
 /* ============= CONTAINER ============= */
@@ -96,6 +96,11 @@ body {
     background: rgba(255, 255, 255, 0.06);
     font-size: 12px;
     font-weight: 600;
+}
+
+.status-badge.info {
+    background: rgba(96, 165, 250, 0.16);
+    color: rgba(191, 219, 254, 0.95);
 }
 
 .status-dot {
@@ -203,6 +208,82 @@ body {
     transform: scale(1.2);
 }
 
+/* ============= SETTINGS ============= */
+.settings-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.setting-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.setting-subtitle {
+    margin-top: 2px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.setting-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #4ade80;
+}
+
+.setting-item input[type="text"] {
+    width: 150px;
+    padding: 7px 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(0, 0, 0, 0.2);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 11px;
+}
+
+.setting-item input[type="text"]:focus {
+    outline: none;
+    border-color: rgba(74, 222, 128, 0.7);
+}
+
+.save-btn {
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #60a5fa, #3b82f6);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 9px 10px;
+    cursor: pointer;
+}
+
+.settings-status {
+    min-height: 14px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.settings-status.ok {
+    color: #4ade80;
+}
+
+.settings-status.error {
+    color: #ef4444;
+}
+
 /* ============= INFO SECTION ============= */
 .info-section {
     padding: 12px;
@@ -242,18 +323,6 @@ body {
 
 .insta-link:hover {
     color: #e1306c;
-}
-
-.api-link {
-    font-size: 11px;
-    color: rgba(255, 107, 107, 0.7);
-    text-decoration: none;
-    font-weight: 600;
-    transition: color 0.2s ease;
-}
-
-.api-link:hover {
-    color: #ff6b6b;
 }
 
 /* ============= ANİMASYONLAR ============= */
