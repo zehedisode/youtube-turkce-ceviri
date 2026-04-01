@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube TR Çeviri",
+  "version": "1.1.0",
+  "description": "YouTube videolarını anlık olarak Türkçeye çevirir — sesli çeviri ve altyazı",
+  "icons": {
+    "16": "extension/icons/icon16.png",
+    "48": "extension/icons/icon48.png",
+    "128": "extension/icons/icon128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://localhost:8000/*"
+  ],
+  "background": {
+    "service_worker": "extension/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://youtube.com/*",
+        "*://www.youtube.com/*",
+        "*://m.youtube.com/*",
+        "*://*.youtube.com/*"
+      ],
+      "js": [
+        "extension/content.js"
+      ],
+      "css": [
+        "extension/content.css"
+      ]
+    }
+  ],
+  "action": {
+    "default_popup": "extension/popup.html",
+    "default_title": "YouTube TR Çeviri"
+  }
+}

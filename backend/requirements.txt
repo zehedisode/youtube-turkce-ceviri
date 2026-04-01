@@ -1,6 +1,7 @@
 fastapi
 uvicorn[standard]
-openai-whisper
+faster-whisper
+imageio-ffmpeg
 edge-tts
 requests
 python-multipart

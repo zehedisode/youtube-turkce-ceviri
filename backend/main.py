@@ -7,7 +7,7 @@ Optimizasyonlar:
   - VAD filtresi ile sessiz kısımlar atlanıyor
 """
 
-from fastapi import FastAPI, UploadFile, File, HTTPException
+from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 import time
@@ -15,6 +15,7 @@ import time
 from transcribe import transcribe_audio
 from translate import translate_text
 from speak import text_to_speech
+from text_postprocess import improve_turkish_text
 
 app = FastAPI(
     title="YouTube TR Çeviri API",
@@ -52,11 +53,13 @@ async def health_check():
 @app.post("/process")
 async def process_audio(
     file: UploadFile = File(...),
-    rate: str = "+40%"
+    rate: str = Form("+40%"),
+    smart_punctuation: bool = Form(True),
 ):
     """
     Ses → Metin → Çeviri → Ses pipeline.
     rate: TTS konuşma hızı ("+0%" normal, "+40%" hızlı, "+80%" çok hızlı)
+    smart_punctuation: Türkçe metinde okunabilirlik için noktalama iyileştirme
     """
     start_time = time.time()
 
@@ -86,9 +89,13 @@ async def process_audio(
 
         # 2. İngilizce → Türkçe
         t3 = time.time()
-        turkish_text = translate_text(english_text, target="tr")
+        turkish_text_raw = translate_text(english_text, target="tr")
+        turkish_text = improve_turkish_text(
+            turkish_text_raw,
+            smart_punctuation=smart_punctuation,
+        )
         t4 = time.time()
-        print(f"⏱️ Çeviri: {t4-t3:.1f}s")
+        print(f"⏱️ Çeviri+Son İşlem: {t4-t3:.1f}s")
 
         # 3. Türkçe metin → Ses (hızlı)
         t5 = time.time()
@@ -104,7 +111,11 @@ async def process_audio(
             "audio": audio_base64,
             "text": turkish_text,
             "english": english_text,
-            "duration": duration
+            "duration": duration,
+            "meta": {
+                "smart_punctuation": smart_punctuation,
+                "raw_translation": turkish_text_raw,
+            },
         })
 
     except Exception as e:
